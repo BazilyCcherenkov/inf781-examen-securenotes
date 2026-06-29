@@ -67,7 +67,7 @@ npm run start:dev
 
 ## Verificación con Postman
 
-Importar `docs/securenotes-postman-collection.json` en Postman.
+Importar la colección Postman (`securenotes-postman-collection.json`) en el directorio `docs/` (no incluido en el repositorio).
 
 Ejecutar las carpetas en orden:
 
@@ -108,6 +108,4 @@ src/
 
 ## Documentación adicional
 
-- `docs/rubrica-cumplimiento.md` — Cómo se cumple cada criterio de la rúbrica
-- `docs/guia-ejecucion.md` — Guía detallada de instalación y uso
-- `docs/securenotes-postman-collection.json` — Colección Postman con todos los escenarios
+La documentación interna (guía de ejecución, rúbrica, colección Postman) se encuentra en el directorio `docs/` local, excluido del repositorio.
