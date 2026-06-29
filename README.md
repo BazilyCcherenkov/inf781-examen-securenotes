@@ -108,4 +108,4 @@ src/
 
 ## Documentación adicional
 
-La documentación interna (guía de ejecución, rúbrica, colección Postman) se encuentra en el directorio `docs/` local, excluido del repositorio.
+La documentación interna (guía de ejecución, rúbrica, colección Postman) se encuentra en el directorio `docs/` local, excluido del repositorio, se envio una copio mediante la plataforma , por cuestiones de seguridad .
