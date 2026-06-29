@@ -1,4 +1,4 @@
-# SecureNotes API — INF_781 Examen
+# SecureNotes API — INF_781 parcial tercero
 
 API REST segura de notas personales con autenticación JWT (Access + Refresh), control de acceso por propietario y gestión stateful de sesiones con rotación, detección de reúso y revocación.
 
@@ -20,7 +20,7 @@ npm install
 cp .env.example .env
 # Editar credenciales de BD y secretos JWT
 
-# 3. Crear usuario y BD en PostgreSQL
+# 3. Crear usuario y BD en PostgreSQL (ejemplo para sistemas Linux)
 sudo -u postgres psql -c "CREATE USER securenotes_user WITH PASSWORD 'SecureNotes2024!';"
 sudo -u postgres psql -c "CREATE DATABASE securenotes_db OWNER securenotes_user;"
 sudo -u postgres psql -c "GRANT ALL PRIVILEGES ON DATABASE securenotes_db TO securenotes_user;"
@@ -33,24 +33,24 @@ npm run start:dev
 
 ### Autenticación
 
-| Método | Ruta | Descripción | Protegido |
-|--------|------|-------------|-----------|
-| POST | /auth/register | Registrar usuario | No |
-| POST | /auth/login | Iniciar sesión | No |
-| POST | /auth/refresh | Renovar access token | Refresh |
-| GET | /auth/me | Datos del usuario autenticado | Access |
-| POST | /auth/logout | Revocar sesión actual | Refresh |
-| GET | /auth/sessions | Listar sesiones activas | Access |
+| Método | Ruta           | Descripción                   | Protegido |
+| ------ | -------------- | ----------------------------- | --------- |
+| POST   | /auth/register | Registrar usuario             | No        |
+| POST   | /auth/login    | Iniciar sesión                | No        |
+| POST   | /auth/refresh  | Renovar access token          | Refresh   |
+| GET    | /auth/me       | Datos del usuario autenticado | Access    |
+| POST   | /auth/logout   | Revocar sesión actual         | Refresh   |
+| GET    | /auth/sessions | Listar sesiones activas       | Access    |
 
 ### Notas (protegidas con Access Token)
 
-| Método | Ruta | Descripción |
-|--------|------|-------------|
-| POST | /notes | Crear nota |
-| GET | /notes | Listar notas propias |
-| GET | /notes/:id | Obtener nota propia |
-| PATCH | /notes/:id | Actualizar nota propia |
-| DELETE | /notes/:id | Eliminar nota propia |
+| Método | Ruta       | Descripción            |
+| ------ | ---------- | ---------------------- |
+| POST   | /notes     | Crear nota             |
+| GET    | /notes     | Listar notas propias   |
+| GET    | /notes/:id | Obtener nota propia    |
+| PATCH  | /notes/:id | Actualizar nota propia |
+| DELETE | /notes/:id | Eliminar nota propia   |
 
 ## Características de seguridad
 
@@ -70,6 +70,7 @@ npm run start:dev
 Importar `docs/securenotes-postman-collection.json` en Postman.
 
 Ejecutar las carpetas en orden:
+
 - **a)** Registro e inicio de sesión
 - **b)** /notes sin access token → 401
 - **c)** CRUD Notas — Usuario A
@@ -110,18 +111,3 @@ src/
 - `docs/rubrica-cumplimiento.md` — Cómo se cumple cada criterio de la rúbrica
 - `docs/guia-ejecucion.md` — Guía detallada de instalación y uso
 - `docs/securenotes-postman-collection.json` — Colección Postman con todos los escenarios
-
-## Rúbrica (100 pts)
-
-| Criterio | Pts | Estado |
-|----------|-----|--------|
-| Configuración y modelo | 10 | ✅ |
-| Registro y login (argon2 + DTOs) | 15 | ✅ |
-| Tokens y rutas protegidas | 15 | ✅ |
-| CRUD de notas | 15 | ✅ |
-| Control de acceso (anti-IDOR) | 15 | ✅ |
-| Sesiones: persistencia, rotación, reúso | 15 | ✅ |
-| Cookies, logout y sesiones | 10 | ✅ |
-| Buenas prácticas y entrega | 5 | ✅ |
-
-**Total: 100/100**
